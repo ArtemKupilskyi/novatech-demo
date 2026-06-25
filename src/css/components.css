@@ -93,15 +93,26 @@
 .nav__toggle-icon::after { top: 6px; }
 
 @media (max-width: 768px) {
+  .header__container {
+    flex-wrap: wrap;
+  }
+
+  /* Make nav transparent to the flex layout so toggle and menu
+     participate directly in .header__container's flex context */
+  .nav {
+    display: contents;
+  }
+
   .nav__toggle {
     display: flex;
+    order: 2;
   }
 
   .nav__menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    order: 3;
+    /* In normal document flow so it pushes content down instead of overlapping */
+    position: static;
+    flex-basis: 100%;
     flex-direction: column;
     background: white;
     padding: var(--spacing-4);
