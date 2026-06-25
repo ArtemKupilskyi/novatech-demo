@@ -2,9 +2,16 @@
 
 Demo project for the **Advanced Claude Code** course on Pluralsight.
 
+NovaTech Solutions is a fictional tech consultancy website built with plain HTML, CSS, and JavaScript — intentionally framework-free to keep the focus on Claude Code features.
+
+## Prerequisites
+
+- Node.js 18+
+- Git
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
+
 ## Quick Start
 
-### 1. Clone the Repository
 ```bash
 # Clone the repository
 git clone https://github.com/nyisztor/novatech-demo.git
@@ -12,138 +19,86 @@ cd novatech-demo
 
 # Install dependencies
 npm install
-```
 
-### 2. Figma Designs (Optional)
-
-For the Figma MCP integration modules, you can duplicate the NovaTech designs to your own Figma account:
-
-**Figma Design File:**  
-[https://www.figma.com/design/UZ2t3sc5vi2cn9MXHkOfLY/NovaTech-Solutions?node-id=1-2&p=f](https://www.figma.com/design/UZ2t3sc5vi2cn9MXHkOfLY/NovaTech-Solutions?node-id=1-2&p=f)
-
-**To use:**
-- Click the link (requires free Figma account)
-- The design file opens in Figma
-- You can inspect, use with MCP, or duplicate to your Drafts if you want your own editable copy
-
-**What's included:**
-- Homepage (current design)
-- Homepage - Updated (with design changes for demos)
-
-**Note:** This is optional. You can follow along with the videos without opening the file, or practice MCP integration with your own Figma files.
-
-### 3. Setting Up API Tokens
-
-To use the GitHub and Figma MCP servers, you'll need to configure API tokens as environment variables. This keeps your credentials secure and out of version control.
-
-#### 3.1 GitHub Token
-
-**Create a token:**
-1. Go to https://github.com/settings/tokens
-2. Click "Generate new token" → "Generate new token (classic)"
-3. Give it a name like "Claude Code MCP"
-4. Select scopes: `repo` (for private repos) and `read:org` (for organization access)
-5. Click "Generate token" and copy it
-
-**Set the environment variable:**
-
-**macOS (zsh):**
-```bash
-echo 'export GITHUB_TOKEN=your_token_here' >> ~/.zshrc
-source ~/.zshrc
-```
-*Note: macOS uses zsh as the default shell*
-
-**Linux (bash):**
-```bash
-echo 'export GITHUB_TOKEN=your_token_here' >> ~/.bashrc
-source ~/.bashrc
-```
-*Note: Most Linux systems use bash as the default shell*
-
-**Windows (PowerShell/Command Prompt):**
-```cmd
-setx GITHUB_TOKEN "your_token_here"
-```
-Then restart your terminal.
-
-*Alternative:* You can also set it through System Properties → Environment Variables → New User variable
-
-#### 3.2 Figma Token (Optional)
-
-**For Remote MCP Server only** (Desktop MCP uses OAuth and doesn't need a token):
-
-**Create a token:**
-1. Go to https://www.figma.com/settings
-2. Scroll to "Personal access tokens"
-3. Click "Generate new token"
-4. Give it a name like "Claude Code MCP"
-5. Copy the token
-
-**Set the environment variable:**
-
-**macOS (zsh):**
-```bash
-echo 'export FIGMA_ACCESS_TOKEN=your_token_here' >> ~/.zshrc
-source ~/.zshrc
-```
-
-**Linux (bash):**
-```bash
-echo 'export FIGMA_ACCESS_TOKEN=your_token_here' >> ~/.bashrc
-source ~/.bashrc
-```
-
-**Windows:**
-```cmd
-setx FIGMA_ACCESS_TOKEN "your_token_here"
-```
-Then restart your terminal.
-
-**Verify tokens are set:**
-```bash
-# Check GitHub token
-echo $GITHUB_TOKEN
-
-# Check Figma token (if configured)
-echo $FIGMA_ACCESS_TOKEN
-```
-
-From this point on, these environment variables will be available in every new terminal session, and Claude Code will pick them up automatically when it starts.
-
-
-### 4. Verify Setup
-
-```bash
-# Open the website
+# Start the local dev server
 npm run dev
-
-Open: **http://localhost:3000/pages/index.html**
-
-# In another terminal, launch Claude Code
-claude
 ```
----
 
-## ⚠️ Important: View Hidden Files
+Once the server is running, open: `http://localhost:3000/pages/index.html`
 
-This project uses a `.claude/` folder for Claude Code configurations. This folder is **hidden by default** on most operating systems.
+## Available Scripts
 
-**To see hidden files:**
+Run all commands from the project root:
 
-| OS | Method |
-|----|--------|
-| **macOS** | In Finder: Press `Cmd + Shift + .` |
-| **Windows** | In File Explorer: View → Show → Hidden items |
-| **VS Code** | Hidden files are visible by default |
-| **Linux** | In file manager: `Ctrl + H` or View → Show Hidden Files |
-| **Terminal** | Use `ls -la` instead of `ls` |
+```bash
+npm run dev           # Start local dev server (port 3000)
+npm run lint          # Run ESLint on src/js/
+npm run lint:fix      # Run ESLint and auto-fix issues
+npm run format        # Format all HTML, CSS, and JS with Prettier
+npm run format:check  # Check formatting without writing changes
+npm run test          # Run all tests (unit + E2E)
+npm run test:unit     # Run Node.js unit tests
+npm run test:e2e      # Run Playwright end-to-end tests
+npm run test:e2e:ui   # Run Playwright tests with interactive UI
+```
 
-The `.claude/` folder contains subagents, skills, hooks, and enterprise templates used throughout this course.
+## Tech Stack
 
-## About This Project
+- **HTML5** — Semantic markup (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`)
+- **CSS3** — Custom properties (design tokens), BEM naming, mobile-first layout
+- **JavaScript** — ES6 modules with named exports, no global variables
+- **Testing** — Playwright (E2E) and Node.js built-in test runner (unit)
+- **Tooling** — ESLint, Prettier, `serve`
 
-NovaTech Solutions is a fictional tech consultancy website. It serves as a hands-on learning environment for advanced Claude Code features:
+## Project Structure
+
+```
+novatech-demo/
+├── src/
+│   ├── pages/                  # HTML pages
+│   │   ├── index.html          # Homepage
+│   │   ├── services.html       # Services
+│   │   ├── portfolio.html      # Portfolio
+│   │   ├── team.html           # Team
+│   │   └── contact.html        # Contact
+│   ├── css/
+│   │   ├── variables.css       # Design tokens (colors, spacing, typography)
+│   │   ├── base.css            # Global resets and base styles
+│   │   ├── components.css      # Shared component styles
+│   │   └── pages/              # Per-page stylesheets
+│   │       ├── home.css
+│   │       ├── services.css
+│   │       ├── portfolio.css
+│   │       ├── team.css
+│   │       └── contact.css
+│   └── js/
+│       ├── navigation.js       # Mobile nav toggle (initNavigation)
+│       ├── contact-form.js     # Form submission handling (initContactForm)
+│       ├── portfolio-filters.js# Portfolio category filters (initPortfolioFilters)
+│       └── validation.js       # Form validation helpers (validateField, validateForm, isValidEmail, isValidPhone)
+├── tests/
+│   ├── unit/
+│   │   └── validation.test.js  # Unit tests for validation.js
+│   └── e2e/
+│       ├── navigation.spec.js  # E2E tests for site navigation
+│       └── contact-form.spec.js# E2E tests for contact form
+├── docs/
+│   ├── api-spec.md             # Internal API documentation
+│   └── figma-spec.md           # Design spec reference
+├── .claude/                    # Claude Code configuration
+│   ├── agents/                 # Subagent definitions
+│   ├── skills/                 # Custom skills
+│   ├── commands/               # Slash commands
+│   ├── enterprise-templates/
+│   └── settings.json           # Hooks configuration
+├── .mcp.json                   # MCP server configuration
+├── CLAUDE.md                   # Project conventions for Claude Code
+└── package.json
+```
+
+## Course Modules
+
+This project is the hands-on environment for these course modules:
 
 | Module | Feature | Key Files |
 |--------|---------|-----------|
@@ -154,64 +109,54 @@ NovaTech Solutions is a fictional tech consultancy website. It serves as a hands
 | 5 | Agent Skills | `.claude/skills/` |
 | 6 | Hooks | `.claude/settings.json` |
 
-## Project Structure
+## Optional: Figma Designs
 
-```
-novatech-demo/
-├── src/
-│   ├── pages/          # HTML pages (5 pages)
-│   ├── css/            # Stylesheets with design system
-│   └── js/             # JavaScript modules
-├── tests/
-│   ├── e2e/            # Playwright tests
-│   └── unit/           # Node.js unit tests
-├── docs/               # Design specs, API docs
-├── scripts/            # Automation scripts
-├── .claude/
-│   ├── agents/         # Subagent definitions
-│   ├── skills/         # Custom skills
-│   ├── commands/       # Slash commands
-│   ├── enterprise-templates/
-│   └── settings.json   # Hooks configuration
-├── .mcp.json           # MCP server configuration
-└── CLAUDE.md           # Project context
-```
+For the Figma MCP integration modules, you can duplicate the NovaTech designs to your own Figma account:
 
-## Available Commands
+[NovaTech Solutions Figma file](https://www.figma.com/design/UZ2t3sc5vi2cn9MXHkOfLY/NovaTech-Solutions?node-id=1-2&p=f) (requires a free Figma account)
 
-Run these from the project root (`novatech-demo/`):
+## Optional: API Tokens
 
+To use the GitHub and Figma MCP servers, set the following environment variables:
+
+**macOS / Linux:**
 ```bash
-npm run dev         # Start local server
-npm run lint        # Run ESLint
-npm run format      # Run Prettier
-npm run test        # Run all tests
-npm run test:e2e    # Run Playwright E2E tests
-npm run test:unit   # Run unit tests
+export GITHUB_TOKEN=your_github_token
+export FIGMA_ACCESS_TOKEN=your_figma_token  # only needed for the remote Figma MCP server
 ```
 
-## Prerequisites
+**Windows (PowerShell):**
+```cmd
+setx GITHUB_TOKEN "your_github_token"
+setx FIGMA_ACCESS_TOKEN "your_figma_token"
+```
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
-- Node.js 18+
-- Git
-- GitHub account (for MCP integration)
+- GitHub tokens: https://github.com/settings/tokens (scopes: `repo`, `read:org`)
+- Figma tokens: https://www.figma.com/settings → Personal access tokens
 
-## Pre-configured Branches
+## Viewing Hidden Files
 
-The repository includes branches for the Git Worktrees module:
+The project uses a `.claude/` directory that is hidden by default on most operating systems.
 
-- `feature/services-redesign` — Services page layout updates
-- `feature/contact-form` — Form validation improvements  
-- `bugfix/responsive-nav` — Mobile navigation fixes
+| Environment | How to show hidden files |
+|-------------|--------------------------|
+| macOS Finder | `Cmd + Shift + .` |
+| Windows Explorer | View → Show → Hidden items |
+| VS Code | Visible by default |
+| Linux file manager | `Ctrl + H` or View → Show Hidden Files |
+| Any terminal | `ls -la` |
 
-## Open Pull Requests
+## Git Workflow
 
-Two PRs are available for the MCP/GitHub integration demo:
+- `main` — Production-ready code
+- `feature/*` — New features
+- `bugfix/*` — Bug fixes
 
-- **PR #1**: Add client testimonials section
-- **PR #2**: Update team page with new hires
+Commit message format: `type: description`
+- `feat: add contact form validation`
+- `fix: correct mobile nav toggle`
+- `docs: update README setup instructions`
 
 ## License
 
-Educational project for Pluralsight. All rights reserved.
+MIT
